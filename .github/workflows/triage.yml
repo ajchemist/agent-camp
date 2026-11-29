@@ -6,12 +6,14 @@ on:
     types: [opened, labeled]
   pull_request_target:
     types: [opened, reopened, edited, synchronize]
+  push:
+    branches: [main]
 
 jobs:
   gate:
     # The lab's drift bumps of the designer's upstreams skip the gate (docs/adr/0006); the bot login is App-reserved.
     if: >-
-      github.event_name == 'issues' || (github.event.action != 'synchronize' && !(
+      github.event_name == 'issues' || (github.event_name == 'pull_request_target' && github.event.action != 'synchronize' && !(
         github.event.pull_request.user.login == vars.LAB_BOT_LOGIN &&
         startsWith(github.event.pull_request.head.ref, 'update/designer-')))
     permissions: { issues: write, pull-requests: write }
@@ -19,4 +21,8 @@ jobs:
   ai-coauthors:
     if: github.event_name == 'pull_request_target'
     permissions: { pull-requests: write }
+    uses: ajchemist/.github/.github/workflows/ai-coauthors.yml@v1
+  ai-coauthors-push:
+    if: github.event_name == 'push'
+    permissions: { contents: read }
     uses: ajchemist/.github/.github/workflows/ai-coauthors.yml@v1
