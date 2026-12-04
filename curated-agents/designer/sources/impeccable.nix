@@ -2,7 +2,7 @@
 # The designer curated agent reads its skills from this store path.
 { pkgs }:
 let
-  version = "4.5.2";
+  version = "4.13.2";
 in
 {
   inherit version;
@@ -10,7 +10,7 @@ in
     name = "impeccable-${version}";
     owner = "pbakaus";
     repo = "impeccable";
-    rev = "d631a8827f99414d2b6daba4ef08b7f8701751d7";
-    hash = "sha256-0QpNzNnSon34/VVPPaitnSTBjpu9qJGXJzCJctS4gM0=";
+    rev = "179c3919db60d1b097268e241c96cd198698a929";
+    hash = "sha256-TzQDuHoZMqWWbyMQpz3thaNkl0aSKwEJ+QgcqimQSxk=";
   };
 }
