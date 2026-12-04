@@ -2,7 +2,7 @@
 # The designer curated agent reads its skills from this store path.
 { pkgs }:
 let
-  version = "0-unstable-2026-10-02";
+  version = "0-unstable-2026-12-02";
 in
 {
   inherit version;
@@ -10,7 +10,7 @@ in
     name = "emil-${version}";
     owner = "emilkowalski";
     repo = "skills";
-    rev = "e8a175de22ae1e49370fc144c1f3bb9aeedf988d";
-    hash = "sha256-FG1zm/Vr00QAvpSA6uuVbPJrOjFj2W+F1SAChlJOGMk=";
+    rev = "f2a50de0df80919bea4a498af1c7d2b38bce5ebf";
+    hash = "sha256-TTYePZ5QaIpjDNs7B2TdaTwdpoE6H1SDhrMR/JSa+MM=";
   };
 }
